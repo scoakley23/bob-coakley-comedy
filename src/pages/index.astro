@@ -25,9 +25,9 @@ const showData = (s: Show) => ({
 <Base>
   <!-- HERO -->
   <section class="hero" id="top" aria-label="Introduction">
-    <img class="hero-photo" src={asset('images/stage.jpg')} alt="Bob Coakley on stage with a microphone" width="756" height="1102" fetchpriority="high" />
-    <div class="spotlight" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-grain" aria-hidden="true"></div>
+    <img class="hero-photo" src={asset('images/stage.jpg')} alt="Bob Coakley on stage with a microphone" width="756" height="1102" fetchpriority="high" />
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <div class="onair">{site.heroBadge}</div>
@@ -37,16 +37,20 @@ const showData = (s: Show) => ({
           <a class="btn btn-gold" href="#videos">Watch a set</a>
           <a class="btn btn-ghost" href="#book">Book Bob</a>
         </div>
+        {next && (
+          <aside class="next-card" id="hero-next" aria-label="Next show">
+            <div>
+              <div class="next-label">Next show</div>
+              <div class="next-date"><span data-m="day">{dayLabel(next.date)}</span> · <span data-m="label">{dateLabel(next.date)}</span></div>
+            </div>
+            <div>
+              <div class="next-venue" data-m="venue">{next.venue}</div>
+              <div class="next-meta" data-m="meta">{[next.city, next.time].filter(Boolean).join(' · ')}</div>
+            </div>
+            <a class="btn btn-dark" data-m="link" href={next.link || '#book'} target={next.link ? '_blank' : undefined} rel="noopener">{next.link ? 'Event details' : 'Ask about tickets'}</a>
+          </aside>
+        )}
       </div>
-      {next && (
-        <aside class="next-card" id="hero-next" aria-label="Next show">
-          <div class="next-label">Next show</div>
-          <div class="next-date"><span data-m="day">{dayLabel(next.date)}</span> · <span data-m="label">{dateLabel(next.date)}</span></div>
-          <div class="next-venue" data-m="venue">{next.venue}</div>
-          <div class="next-meta" data-m="meta">{[next.city, next.time].filter(Boolean).join(' · ')}</div>
-          <a class="btn btn-dark" data-m="link" href={next.link || '#book'} target={next.link ? '_blank' : undefined} rel="noopener">{next.link ? 'Event details' : 'Ask about tickets'}</a>
-        </aside>
-      )}
     </div>
   </section>
 
@@ -203,21 +207,6 @@ const showData = (s: Show) => ({
 
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Spotlight follows the pointer
-  const hero = document.querySelector<HTMLElement>('.hero');
-  const spot = hero?.querySelector<HTMLElement>('.spotlight');
-  if (hero && spot && matchMedia('(hover: hover)').matches) {
-    let raf = 0;
-    hero.addEventListener('pointermove', (e) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const r = hero.getBoundingClientRect();
-        spot.style.setProperty('--sx', `${((e.clientX - r.left) / r.width) * 100}%`);
-        spot.style.setProperty('--sy', `${((e.clientY - r.top) / r.height) * 100}%`);
-      });
-    });
-  }
 
   // Hide shows that have already happened (the site also rebuilds daily)
   const today = new Date(); today.setHours(0, 0, 0, 0);
