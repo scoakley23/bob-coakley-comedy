@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { base } from '../lib';
+---
+<Base title="Page not found">
+  <section class="section">
+    <div class="wrap" style="text-align: center; max-width: 720px;">
+      <div class="eyebrow">404</div>
+      <h1 class="display" style="font-size: clamp(56px, 10vw, 120px); margin: 12px 0;">Tough crowd.</h1>
+      <p style="font-size: 19px; color: #e2d6ca;">This page bombed. Let's get you back to the good stuff.</p>
+      <a class="btn btn-gold" href={base} style="margin-top: 16px;">Back to the show</a>
+    </div>
+  </section>
+</Base>

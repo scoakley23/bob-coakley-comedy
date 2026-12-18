@@ -1,0 +1,16 @@
+{
+  "name": "bob-coakley-comedy",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "astro": "^7.5.2"
+  }
+}

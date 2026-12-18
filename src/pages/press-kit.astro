@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import videosData from '../data/videos.json';
+import { asset, ytId, type Video } from '../lib';
+
+const videos = (videosData as Video[]).map((v) => ({ ...v, id: ytId(v.url) })).filter((v) => v.id).slice(0, 3);
+const bios = [
+  { label: 'One-liner', text: site.bioOneLiner },
+  { label: 'Short bio', text: site.bioShort },
+  { label: 'Full bio', text: site.bioLong },
+  ...(site.hostIntro ? [{ label: 'Intro for the host', text: site.hostIntro }] : []),
+];
+---
+<Base title="Press Kit" description={`Press kit for comedian ${site.name}: headshots, bios, clips and booking contact.`}>
+  <section class="pk-hero">
+    <div class="wrap">
+      <div class="eyebrow">For bookers, venues and press</div>
+      <h1 class="display">Press Kit</h1>
+      <p style="font-size: 19px; color: #e2d6ca; max-width: 640px; margin: 0;">Everything you need to promote a show with Bob Coakley. Download the full kit, or copy just what you need below.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px;">
+        <a class="btn btn-gold" href={asset('press/Bob-Coakley-Press-Kit.pdf')} download>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+          Press kit (PDF)
+        </a>
+        <a class="btn btn-ghost" href={asset('press/Bob-Coakley-Press-Kit.zip')} download>Everything (.zip: PDF, photos, bios)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 56px;">
+    <div class="wrap pk-grid">
+      <div>
+        {bios.map((b) => (
+          <article class="bio-card" data-reveal>
+            <header>
+              <h2 class="eyebrow">{b.label}</h2>
+              <button class="btn btn-ghost copy-btn" type="button" data-copy={b.text}>Copy</button>
+            </header>
+            {b.text.split(/\n\s*\n/).map((p) => <p>{p}</p>)}
+          </article>
+        ))}
+
+        <div class="bio-card" data-reveal>
+          <h2 class="eyebrow" style="margin: 0 0 12px;">Clips</h2>
+          <ul class="credit-list">
+            {videos.map((v) => (
+              <li><a href={`https://youtu.be/${v.id}`} target="_blank" rel="noopener">{v.title}</a>{(v.place || v.when) && <span style="color: var(--muted);"> · {[v.place, v.when].filter(Boolean).join(' · ')}</span>}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <aside>
+        <div class="bio-card" data-reveal>
+          <h2 class="eyebrow" style="margin: 0 0 16px;">Photos</h2>
+          <div class="dl">
+            <a class="file" href={asset('press/Bob-Coakley-headshot-hi-res.jpg')} download>
+              <img src={asset('images/headshot.jpg')} alt="" loading="lazy" />
+              <span><strong>Headshot</strong><span>High-res JPG · 2632×1974</span></span>
+            </a>
+            <a class="file" href={asset('press/Bob-Coakley-candid.jpg')} download>
+              <img src={asset('images/bob-standing.jpg')} alt="" loading="lazy" style="object-position: center 20%;" />
+              <span><strong>Candid</strong><span>JPG · 1800×2400</span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="bio-card" data-reveal>
+          <h2 class="eyebrow" style="margin: 0 0 8px;">Credits</h2>
+          <ul class="credit-list">{site.credits.map((c) => <li>{c}</li>)}</ul>
+        </div>
+
+        <div class="bio-card" data-reveal>
+          <h2 class="eyebrow" style="margin: 0 0 12px;">Booking contact</h2>
+          <p style="margin: 0 0 6px;"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p style="margin: 0 0 18px;"><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></p>
+          <a class="btn btn-gold" href={`${asset('')}#book`}>Send a booking request</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy ?? ''); b.textContent = 'Copied!'; }
+      catch { b.textContent = 'Select & copy'; }
+      setTimeout(() => (b.textContent = 'Copy'), 1800);
+    });
+  });
+</script>

@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://youtu.be/gGYIhdM49ug",
+    "title": "Live in Louisville",
+    "place": "Louisville, KY",
+    "when": "June 2026",
+    "featured": true
+  },
+  {
+    "url": "https://youtu.be/v2eLmWj5lL8",
+    "title": "MKE Improv",
+    "place": "Milwaukee, WI",
+    "when": "Dec 30, 2025",
+    "featured": false
+  },
+  {
+    "url": "https://youtu.be/46lZNLkIMoE",
+    "title": "Mountain Fresh Comedy Festival",
+    "place": "Georgetown, CO",
+    "when": "Oct 2025",
+    "featured": false
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=3we-af_TRsY",
+    "title": "Stand-Up Set",
+    "place": "",
+    "when": "",
+    "featured": false
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=JcwDfq33yxA",
+    "title": "Stand-Up Set",
+    "place": "",
+    "when": "",
+    "featured": false
+  }
+]

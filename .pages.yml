@@ -1,0 +1,147 @@
+# Admin form for Bob, powered by Pages CMS (https://pagescms.org).
+# Sign in at https://app.pagescms.org — Bob is invited by email, no GitHub account needed.
+
+media:
+  input: public/images
+  output: /images
+  categories: [image]
+  rename: safe
+  maxsize: 8MB
+
+content:
+  - name: shows
+    label: Shows
+    type: file
+    path: src/data/shows.json
+    icon: calendar
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{date} · {venue}"
+    fields:
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: time
+        label: Time
+        type: string
+        description: "For example: 7:30 PM"
+      - name: venue
+        label: Venue
+        type: string
+        required: true
+      - name: city
+        label: City
+        type: string
+        description: "For example: Wauwatosa, WI"
+      - name: link
+        label: Ticket or event link
+        type: string
+        description: "Paste a ticket page or Facebook event link. Leave empty if there isn't one."
+      - name: note
+        label: Short note (optional)
+        type: string
+        description: "Shows as a red tag, like Headlining, Hosting or Free show."
+
+  - name: videos
+    label: Videos
+    type: file
+    path: src/data/videos.json
+    icon: video
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title}"
+    fields:
+      - name: url
+        label: YouTube link
+        type: string
+        required: true
+        description: "Paste the link from YouTube's Share button."
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: place
+        label: Where
+        type: string
+      - name: when
+        label: When
+        type: string
+        description: "For example: June 2026"
+      - name: featured
+        label: Show this one first
+        type: boolean
+        description: "Turn on for the one video that should be in the big player."
+
+  - name: site
+    label: Bio, contact & credits
+    type: file
+    path: src/data/site.json
+    icon: user
+    fields:
+      - name: name
+        type: string
+        hidden: true
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: heroBadge
+        label: Red badge at the top
+        type: string
+      - name: heroLine
+        label: Intro line under the name
+        type: text
+      - name: email
+        type: string
+      - name: phone
+        type: string
+      - name: facebook
+        label: Facebook link
+        type: string
+      - name: instagram
+        label: Instagram link
+        type: string
+      - name: youtube
+        label: YouTube channel link
+        type: string
+      - name: credits
+        label: Credits (scrolling banner + press kit)
+        type: string
+        list: true
+      - name: highlights
+        label: Big credits row (under the photo)
+        type: object
+        list: true
+        fields:
+          - name: big
+            label: Big text
+            type: string
+            description: "Short, like Top 6 or Las Vegas"
+          - name: small
+            label: Small text
+            type: string
+            description: "What it was, like World Series of Comedy Main Event"
+      - name: topics
+        label: What Bob talks about
+        type: string
+        list: true
+      - name: bioOneLiner
+        label: Bio — one line
+        type: text
+      - name: bioShort
+        label: Bio — short
+        type: text
+      - name: bioLong
+        label: Bio — full (leave a blank line between paragraphs)
+        type: text
+      - name: hostIntro
+        label: Intro for the host to read
+        type: text
+      - name: bookingFormKey
+        label: Booking form key (Web3Forms)
+        type: string
+        description: "Optional. Without it, the booking form opens the visitor's email app."
