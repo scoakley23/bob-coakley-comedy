@@ -12,6 +12,7 @@
     "Top 6 · 2026 Milwaukee Comedy Challenge",
     "World Series of Comedy Main Event · Las Vegas",
     "Mountain Fresh Comedy Festival · Colorado",
+    "The Clean Comedy Challenge · 2024",
     "MKE Improv · Milwaukee"
   ],
   "highlights": [
@@ -26,6 +27,10 @@
     {
       "big": "Colorado",
       "small": "Mountain Fresh Comedy Festival"
+    },
+    {
+      "big": "Clean Comedy",
+      "small": "The Clean Comedy Challenge, 2024"
     },
     {
       "big": "Milwaukee",
